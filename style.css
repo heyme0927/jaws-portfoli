@@ -213,7 +213,7 @@ html { scroll-padding-top: var(--nav-offset); }
   outline-offset: 11px;
 }
 .hero-shark { display: block; position: relative; width: 92%; height: auto; z-index: 1; }
-.local-review .hero-shark { width: 81%; transform: translate(10%, -8%); }
+.hero-shark { width: 81%; transform: translate(10%, -8%); }
 .hero-food { position: absolute; width: 49%; left: 0; bottom: 0; z-index: 2; filter: drop-shadow(0 12px 15px #24112450); }
 .scroll-cue { position: absolute; bottom: 24px; left: 0; z-index: 3; font-weight: 800; font-size: .88rem; text-underline-offset: 4px; }
 .scroll-cue span { margin-left: .35em; }
@@ -245,7 +245,7 @@ html { scroll-padding-top: var(--nav-offset); }
 .menu h2 { color: white; font-size: clamp(3rem, 9vw, 9rem); }
 .menu-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 24%); align-items: end; gap: 18px; margin-bottom: 30px; }
 .menu-heading img { width: 100%; height: auto; background: var(--paper); border-radius: 50%; }
-.menu-heading p, .menu-rights { font-weight: 700; }
+.menu-heading p { font-weight: 700; }
 .dish-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: clamp(18px, 3vw, 34px); }
 .dish { display: flex; flex-direction: column; align-items: start; justify-content: center; min-width: 0; border-top: 1px solid #fff9; padding: 18px 0; }
 .dish h3 { font-size: clamp(1.25rem, 2.5vw, 2.4rem); margin-bottom: 3px; overflow-wrap: anywhere; word-break: keep-all; }
@@ -256,8 +256,7 @@ html { scroll-padding-top: var(--nav-offset); }
 .dish-photo { width: 100%; }
 .dish-photo img { display: block; margin: auto; width: min(100%, 500px); height: auto; }
 .dish:not(.spotlight) .dish-photo { width: min(100%, 215px); }
-.local-review .dish:not(.spotlight) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 15px; }
-.menu-rights { font-size: .9rem; margin-top: 21px; }
+.dish:not(.spotlight) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 15px; }
 #closing { background: var(--red); color: white; border: 0; }
 #closing .inner { padding-bottom: clamp(44px, 6vw, 88px); }
 #menu { background: var(--paper); }
@@ -303,11 +302,10 @@ html { scroll-padding-top: var(--nav-offset); }
 
 .hero .eyebrow, .hero-copy .hero-message, .scroll-cue,
 #strategy .display + p, #closing .display + p,
-.menu-heading p, .menu-rights, .dish:not(.spotlight) .dish-copy > p {
+.menu-heading p, .dish:not(.spotlight) .dish-copy > p {
   color: #FDFDFD;
 }
 .dish:not(.spotlight) .dish-copy > p { font-weight: 650; }
-body:not(.local-review) .dish.spotlight { justify-content: center; }
 
 #strategy .display,
 #platform .display,
