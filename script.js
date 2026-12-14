@@ -52,3 +52,30 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
   });
   document.querySelectorAll('.section h2, .gallery figure, .dish').forEach(item => entranceObserver.observe(item));
 }
+
+const analysis = document.querySelector('#logo-analysis');
+if (analysis) {
+  const controls = analysis.querySelector('.size-options');
+  const result = analysis.querySelector('.logo-result');
+  const squareText = result.textContent;
+  controls.hidden = false;
+  for (const button of controls.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const height = Number(button.dataset.height);
+      analysis.style.setProperty('--sample-height', height + 'px');
+      for (const option of controls.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      for (const sample of analysis.querySelectorAll('figure')) {
+        const image = sample.querySelector('img');
+        const originalHeight = Number(image.getAttribute('height'));
+        const scale = Math.min(120 / Number(image.getAttribute('width')), height / originalHeight);
+        const [logo, letters] = sample.querySelectorAll('dd');
+        logo.textContent = (originalHeight * scale).toFixed(1) + 'px';
+        letters.textContent = (Number(sample.dataset.letterHeight) * scale).toFixed(1) + 'px';
+      }
+      result.textContent = height === 120 ? squareText :
+        '높이가 64px이면 지느러미형만 폭 120px을 모두 씁니다. 강조형은 폭이 약 103px로 줄어도 한글 높이가 16.6px로 가장 큽니다.';
+    });
+  }
+}

@@ -214,7 +214,7 @@ html { scroll-padding-top: var(--nav-offset); }
 }
 .hero-shark { display: block; position: relative; width: 92%; height: auto; z-index: 1; }
 .hero-shark { width: 81%; transform: translate(10%, -8%); }
-.hero-food { position: absolute; width: 49%; left: 0; bottom: 0; z-index: 2; filter: drop-shadow(0 12px 15px #24112450); }
+.hero-food { height: auto; position: absolute; width: 49%; left: 0; bottom: 0; z-index: 2; filter: drop-shadow(0 12px 15px #24112450); }
 .scroll-cue { position: absolute; bottom: 24px; left: 0; z-index: 3; font-weight: 800; font-size: .88rem; text-underline-offset: 4px; }
 .scroll-cue span { margin-left: .35em; }
 .marquee { background: var(--blue); color: white; overflow: clip; padding: 12px 0; }
@@ -364,3 +364,88 @@ html { scroll-padding-top: var(--nav-offset); }
   .overview-details, .overview-research { grid-template-columns: minmax(0, 1fr); }
   #opportunity { grid-column: auto; }
 }
+
+/* Keep display lines within the capped desktop grid. */
+@media (min-width: 761px) {
+  .hero h1 { font-size: min(7.6vw, 7.75rem); }
+  #platform .display { font-size: min(11vw, 10.5rem); }
+}
+.hero .eyebrow, .scroll-cue, #strategy h2, #closing h2,
+#strategy .display + p, #closing .display + p, .hero-copy .hero-message,
+.menu-heading p, .dish:not(.spotlight) .dish-copy > p {
+  color: white;
+  font-weight: 750;
+  font-size: max(19px, 1.1875rem);
+}
+.platform dd, .dish-copy p, .overview-topic p, .overview-details dd,
+.visual .inner > p, .asym .inner > p, .reading .inner > p { text-wrap: balance; }
+.swatches small { line-height: 1.45; }
+@media (max-width: 900px) {
+  .swatches { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .platform dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .swatches { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .swatches small { font-size: .75rem; }
+  .platform dl { grid-template-columns: 1fr; }
+  .menu h2 { font-size: 11vw; }
+  footer { flex-wrap: wrap; }
+  footer a { white-space: nowrap; }
+}
+.skip { z-index: 11; }
+.overview-topic .stat span { color: var(--red-ink); }
+.type-specs dd { text-wrap: balance; }
+
+/* Korean logo comparison */
+#logo-analysis {
+  margin-top: clamp(36px, 5vw, 72px);
+  padding-top: clamp(32px, 4vw, 58px);
+  border-top: 1px solid var(--blue);
+  scroll-margin-top: 8px;
+}
+#analysis-title {
+  color: var(--blue);
+  font-size: clamp(1.65rem, 3.4vw, 3rem);
+  letter-spacing: -.04em;
+  word-break: keep-all;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+#logo-analysis p { max-width: 54rem; text-wrap: pretty; }
+.size-options:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.size-options button {
+  min-height: 46px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 750;
+  border-radius: 8px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  background: white;
+  cursor: pointer;
+}
+.size-options button[aria-pressed=true] { background: var(--blue); color: white; }
+#logo-analysis :focus-visible { outline: 3px solid var(--red-ink); outline-offset: 3px; }
+.logo-samples { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4vw; margin: 36px 0; }
+.logo-samples figure { display: grid; gap: 16px; grid-template-rows: auto 120px auto; align-items: center; }
+.logo-samples figcaption { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 800; text-align: center; color: var(--blue); }
+.sample-frame { margin: auto; background: white; width: 120px; height: var(--sample-height,120px); outline: 1px dashed #7786a2; }
+.sample-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.logo-samples dl { margin: 0; }
+.logo-samples dl div { display: flex; justify-content: space-between; border-top: 1px solid #20428e33; padding: 8px 0; }
+.logo-samples dt { font-weight: 600; }
+.logo-samples dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.logo-samples figure:last-child dl div:nth-child(2) dd,
+.logo-samples figure:nth-child(2) dl div:last-child dd { color: var(--red-ink); }
+.logo-result { font-weight: 700; color: var(--blue); }
+#logo-analysis summary { cursor: pointer; color: var(--blue); font-weight: 700; padding: 14px 0; }
+#logo-analysis details p { font-size: 1rem; }
+@media(max-width:760px) {
+  .logo-samples { grid-template-columns: minmax(0,1fr); gap: 28px; margin: 26px 0; }
+  .logo-samples figure { grid-template-columns: 120px minmax(0,1fr); grid-template-rows: auto minmax(120px,auto); gap: 10px 5vw; }
+  .logo-samples figcaption { grid-column: 1/-1; text-align: left; }
+  .logo-samples dl { font-size: .9375rem; }
+}
+
+/* Keep short Korean expressions joined by interpuncts on one line when space allows. */
+.term { display: inline-block; max-width: 100%; }
