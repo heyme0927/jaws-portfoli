@@ -50,7 +50,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       );
     }
   });
-  document.querySelectorAll('.section h2, .gallery figure, .dish').forEach(item => entranceObserver.observe(item));
+  document.querySelectorAll('.feature h2, #title-overview, .gallery figure, .dish').forEach(item => entranceObserver.observe(item));
 }
 
 const analysis = document.querySelector('#logo-analysis');
@@ -78,4 +78,38 @@ if (analysis) {
         '높이가 64px이면 지느러미형만 폭 120px을 모두 씁니다. 강조형은 폭이 약 103px로 줄어도 한글 높이가 16.6px로 가장 큽니다.';
     });
   }
+}
+
+/* Large titles enter from alternating sides; explicit line breaks retain original layout. */
+if ('IntersectionObserver' in window && Element.prototype.animate && !reducedMotion.matches) {
+  const titles = [...document.querySelectorAll('.hero h1, .section .display, .section h2:not(#title-overview)')].filter(el => !el.matches('.feature h2'));
+  const lateralObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      lateralObserver.unobserve(entry.target);
+      if (reducedMotion.matches) continue;
+      const lines = entry.target.querySelectorAll('.title-motion-line');
+      (lines.length ? [...lines] : [entry.target]).forEach((line, index) => {
+        const direction = lines.length > 1 ? (index % 2 ? 1 : -1) : Number(entry.target.dataset.motionSide);
+        const distance = Math.min(window.innerWidth * .16, 180);
+        line.animate(
+          [{ opacity: .12, transform: 'translateX(' + direction * distance + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
+          { duration: 780, delay: index * 110, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
+        );
+      });
+    }
+  }, { threshold: .12 });
+  titles.forEach((title, index) => {
+    title.dataset.motionSide = index % 2 ? '1' : '-1';
+    if (title.querySelector('br') && [...title.childNodes].every(node => node.nodeType === 3 || node.nodeName === 'BR')) {
+      for (const node of [...title.childNodes]) {
+        if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+        const span = document.createElement('span');
+        span.className = 'title-motion-line';
+        span.textContent = node.textContent;
+        node.replaceWith(span);
+      }
+    }
+    lateralObserver.observe(title);
+  });
 }
