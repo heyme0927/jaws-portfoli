@@ -449,3 +449,39 @@ html { scroll-padding-top: var(--nav-offset); }
 
 /* Keep short Korean expressions joined by interpuncts on one line when space allows. */
 .term { display: inline-block; max-width: 100%; }
+
+/* Portfolio refinement: breathing room, compact character cards, lateral title entrances. */
+#overview .inner { padding-block: clamp(44px, 5vw, 76px); }
+#overview h2 { margin-bottom: 18px; }
+#overview .notice { margin-top: 10px; }
+.overview-details { margin-top: 32px; }
+.overview-research { margin-top: 38px; row-gap: 36px; }
+.overview-details > div, .overview-topic { padding-top: 18px; }
+.overview-details dd { margin-top: 8px; }
+.overview-topic h3 { margin-bottom: 12px; }
+.overview-topic p + p { margin-top: 12px; }
+.overview-topic .problem-list { margin-top: 16px; }
+#expressions .poses {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  gap: clamp(8px, 1.2vw, 16px);
+  align-items: stretch;
+}
+#expressions .poses .art { padding: 0; min-width: 0; }
+#expressions .poses .art img {
+  width: 100%; height: auto; aspect-ratio: 0.9;
+  padding: clamp(7px, 1vw, 14px);
+  object-fit: contain; border-radius: 12px;
+}
+.title-motion-line { display: inline-block; max-width: 100%; }
+#main > .section { overflow-x: clip; }
+@media (max-width: 760px) {
+  #overview .inner { padding-block: 36px; }
+  .overview-details { margin-top: 24px; }
+  .overview-research { margin-top: 28px; row-gap: 26px; }
+  #expressions .poses { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 390px) {
+  #expressions .poses { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
